@@ -1,15 +1,24 @@
 name: CI
 
-on: push                 # run on every push
+on: push
 
 jobs:
-  hello:
-    runs-on: ubuntu-latest       # a Linux machine GitHub gives you
+  test:
+    runs-on: ubuntu-latest
     steps:
       - name: Get the code
         uses: actions/checkout@v7
-      
-      - name: Look around
-        run: |
-          python3 --version           # print the Python version
-          ls -la           # list all files, including hidden one
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Run tests
+        run: pytest
