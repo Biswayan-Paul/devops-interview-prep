@@ -6,8 +6,7 @@ jobs:
   hello:
     runs-on: ubuntu-latest       # a Linux machine GitHub gives you
     steps:
-      - name: Get the code
-        uses: actions/checkout@v7
+      
       - name: Look around
         run: |
           python3 --version           # print the Python version
