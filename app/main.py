@@ -19,7 +19,7 @@ def create_app() -> Flask:
     def index():
         REQUESTS.labels(endpoint="/").inc()
         return jsonify(
-            message="Hello from the DevOps capstone",
+            message="Hello world",
             version=os.getenv("APP_VERSION", "dev"),
         )
 
