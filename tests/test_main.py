@@ -13,7 +13,7 @@ def test_index_returns_message_and_version(client, monkeypatch):
     response = client.get("/")
     assert response.status_code == 200
     body = response.get_json()
-    assert body["message"] == "Hello from the DevOps capstone"
+    assert body["message"] == "Hello world"
     assert body["version"] == "abc1234"
 
 
