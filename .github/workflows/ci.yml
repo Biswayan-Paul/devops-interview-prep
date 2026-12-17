@@ -12,4 +12,4 @@ jobs:
       - name: Look around
         run: |
           python3 --version           # print the Python version
-          ls -la           # list all files, including hidden ones
+          ls -la           # list all files, including hidden one
